@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dq4pqwblr1vea" path="res://Khoa/assets/worms/red/red_worm_head.png" id="1_j7d7w"]
 [ext_resource type="Script" uid="uid://c4kd64hmg1f6v" path="res://Khoa/scripts/worm_player.gd" id="1_rpjye"]
 [ext_resource type="Texture2D" uid="uid://f1x4ksfrmyln" path="res://Khoa/assets/worms/red/red_worm_tail.png" id="2_rpjye"]
+[ext_resource type="Texture2D" uid="uid://blpt7rg4ck6w1" path="res://Khoa/assets/background/background.png" id="2_sb657"]
 [ext_resource type="Script" uid="uid://bmpy636a0anas" path="res://Khoa/scripts/worm_weapon.gd" id="3_loawe"]
 [ext_resource type="PackedScene" uid="uid://ou82yqbqjogu" path="res://Khoa/scenes/bullet.tscn" id="4_sb657"]
 
@@ -11,6 +12,15 @@ radius = 11.0
 
 [node name="WormPlayer" type="CharacterBody2D" unique_id=1987967634 groups=["Player"]]
 script = ExtResource("1_rpjye")
+
+[node name="ArenaBackground" type="Sprite2D" parent="." unique_id=1775138943]
+show_behind_parent = true
+z_index = -100
+z_as_relative = false
+texture_filter = 1
+texture = ExtResource("2_sb657")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1814146596]
 
 [node name="HeadPivot" type="Node2D" parent="." unique_id=883221530]
 
