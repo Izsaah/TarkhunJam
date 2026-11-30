@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://hbn3hviy6qxt" path="res://Khoa/scenes/worm_player.tscn" id="1_g5qra"]
 [ext_resource type="Script" uid="uid://dqacbqi551sm7" path="res://Khoa/scripts/food_spawner.gd" id="2_g5qra"]
 [ext_resource type="PackedScene" uid="uid://cqcirvddtkyh2" path="res://Khoa/scenes/food.tscn" id="2_xtowy"]
+[ext_resource type="Script" uid="uid://cw078tlxxllm3" path="res://Thinh/scripts/npc_spawner.gd" id="4_smg4x"]
+[ext_resource type="PackedScene" uid="uid://hnbcn7wv62bl" path="res://Thinh/scenes/npc_head.tscn" id="5_ag74p"]
 
 [node name="WormTest" type="Node2D" unique_id=575522933]
 
@@ -14,3 +16,12 @@ min_turn_radius = 20.0
 script = ExtResource("2_g5qra")
 food_scene = ExtResource("2_xtowy")
 worm = NodePath("../WormPlayer")
+max_food_count = 50
+
+[node name="NpcSpawner" type="Node2D" parent="." unique_id=1363115087 node_paths=PackedStringArray("player_head", "player") groups=["Body", "Head", "Tail"]]
+script = ExtResource("4_smg4x")
+npc_head_scene = ExtResource("5_ag74p")
+player_head = NodePath("../WormPlayer")
+player = NodePath("../WormPlayer")
+spawn_area_size = Vector2(1152, 648)
+min_dist_from_player = 100.0

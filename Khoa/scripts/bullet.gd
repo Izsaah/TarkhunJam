@@ -6,6 +6,8 @@ var bullet_damage: int = 1
 var bullet_instakill: bool = false
 var shooter: Node = null
 
+@export_range(0.0, 60.0, 0.1) var npc_stun_duration: float = 1.0
+
 var lifetime_remaining: float = 2.5
 var has_hit: bool = false
 
@@ -91,8 +93,30 @@ func _apply_damage(hit_object: Node) -> void:
 		shooter
 	)
 
+	if is_instance_valid(target) and not target.is_queued_for_deletion():
+		_stun_npc(target)
+
 	print("Projectile hit: ", target.name)
 	queue_free()
+
+
+func _stun_npc(target: Node) -> void:
+	if npc_stun_duration <= 0.0 or not target.has_method("set_ai_tier"):
+		return
+
+	var stun_timer := target.get_node_or_null("KhoaBulletStunTimer") as Timer
+	if stun_timer == null:
+		stun_timer = Timer.new()
+		stun_timer.name = "KhoaBulletStunTimer"
+		stun_timer.one_shot = true
+		var resume_physics := target.is_physics_processing()
+		stun_timer.timeout.connect(
+			Callable(target, "set_physics_process").bind(resume_physics)
+		)
+		target.add_child(stun_timer)
+
+	target.set_physics_process(false)
+	stun_timer.start(npc_stun_duration)
 
 
 func _find_damageable(start_node: Node) -> Node:

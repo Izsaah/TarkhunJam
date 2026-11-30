@@ -17,7 +17,6 @@ var is_dead: bool = false
 
 @export var move_speed: float = 140.0
 @export var min_turn_radius: float = 80.0
-@export var mouse_dead_zone: float = 8.0
 
 var move_direction: Vector2 = Vector2.RIGHT
 
@@ -34,6 +33,10 @@ const COLOR_NAMES: Array[String] = [
 const TEXTURE_COLORS: Array[String] = [
 	"red", "blue", "green", "yellow", "orange", "white", "black", "rainbow"
 ]
+const COLOR_WHEEL_SLOW_MOTION: float = 0.2
+const COLOR_WHEEL_CENTER_DEAD_ZONE: float = 44.0
+const COLOR_WHEEL_RADIUS_RATIO: float = 0.23
+const COLOR_WHEEL_ICON_SCALE: float = 0.8
 
 @export var current_color: String = "red"
 var immortal_visual_active: bool = false
@@ -43,6 +46,15 @@ var _speed_before_boost: float = 0.0
 var dash_unlocked: bool = false
 var _dash_remaining: float = 0.0
 var _dash_cooldown_remaining: float = 0.0
+var _color_wheel_open: bool = false
+var _color_wheel_previous_time_scale: float = 1.0
+var _color_wheel_selected_color: String = ""
+var _color_wheel_center: Vector2 = Vector2.ZERO
+var _color_wheel_visible_colors: Array[String] = []
+var _color_wheel_icons: Array[Sprite2D] = []
+var _color_wheel_glows: Array[Sprite2D] = []
+var _color_wheel_layer: CanvasLayer
+var _color_wheel_center_icon: Sprite2D
 
 @onready var head_pivot: Node2D = $HeadPivot
 @onready var head_sprite: Sprite2D = $HeadPivot/HeadSprite
@@ -50,6 +62,8 @@ var _dash_cooldown_remaining: float = 0.0
 @onready var tail_pivot: Node2D = $TailPivot
 @onready var tail_sprite: Sprite2D = $TailPivot/TailSprite
 @onready var weapon_muzzle: Marker2D = $HeadPivot/WeaponMuzzle
+@onready var arena_background: Sprite2D = $ArenaBackground
+@onready var camera: Camera2D = $Camera2D
 
 var body_parts: Array[Node2D] = []
 var path_history: Array[Vector2] = []
@@ -71,6 +85,169 @@ func _ready() -> void:
 
 	_update_body_positions()
 	set_color(current_color)
+	_fit_arena_background()
+	_create_color_wheel()
+	get_viewport().size_changed.connect(_fit_arena_background)
+	get_viewport().size_changed.connect(_layout_color_wheel)
+
+
+func _exit_tree() -> void:
+	if _color_wheel_open:
+		Engine.time_scale = _color_wheel_previous_time_scale
+		_color_wheel_open = false
+
+
+func _fit_arena_background() -> void:
+	if arena_background.texture == null:
+		return
+
+	var texture_size := arena_background.texture.get_size()
+	if texture_size.x <= 0.0 or texture_size.y <= 0.0:
+		return
+
+	var viewport_size := get_viewport_rect().size / camera.zoom
+	var cover_scale := maxf(
+		viewport_size.x / texture_size.x,
+		viewport_size.y / texture_size.y
+	)
+	arena_background.scale = Vector2.ONE * cover_scale
+
+
+func _create_color_wheel() -> void:
+	_color_wheel_layer = CanvasLayer.new()
+	_color_wheel_layer.layer = 10
+	_color_wheel_layer.visible = false
+	add_child(_color_wheel_layer)
+
+	var dim_overlay := ColorRect.new()
+	dim_overlay.color = Color(0.0, 0.0, 0.0, 0.35)
+	dim_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dim_overlay.z_index = -1
+	dim_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_color_wheel_layer.add_child(dim_overlay)
+
+	for color_name in COLOR_NAMES:
+		var head_texture := _textures[color_name]["head"] as Texture2D
+
+		var glow := Sprite2D.new()
+		glow.texture = head_texture
+		glow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		glow.scale = Vector2.ONE * COLOR_WHEEL_ICON_SCALE * 1.5
+		glow.modulate = Color(1.0, 1.0, 1.0, 0.45)
+		glow.visible = false
+		glow.z_index = 0
+		_color_wheel_layer.add_child(glow)
+		_color_wheel_glows.append(glow)
+
+		var icon := Sprite2D.new()
+		icon.texture = head_texture
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.scale = Vector2.ONE * COLOR_WHEEL_ICON_SCALE
+		icon.z_index = 1
+		_color_wheel_layer.add_child(icon)
+		_color_wheel_icons.append(icon)
+
+	_color_wheel_center_icon = Sprite2D.new()
+	_color_wheel_center_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_color_wheel_center_icon.scale = Vector2.ONE * COLOR_WHEEL_ICON_SCALE
+	_color_wheel_center_icon.z_index = 2
+	_color_wheel_layer.add_child(_color_wheel_center_icon)
+	_layout_color_wheel()
+
+
+func _layout_color_wheel() -> void:
+	if _color_wheel_layer == null:
+		return
+
+	var viewport_size := get_viewport_rect().size
+	_color_wheel_center = viewport_size * 0.5
+	var ring_radius := minf(viewport_size.x, viewport_size.y) * COLOR_WHEEL_RADIUS_RATIO
+	_color_wheel_visible_colors.clear()
+
+	for color_index in range(COLOR_NAMES.size()):
+		var color_name := COLOR_NAMES[color_index]
+		var icon := _color_wheel_icons[color_index]
+		var glow := _color_wheel_glows[color_index]
+		if color_name == current_color:
+			icon.visible = false
+			glow.visible = false
+			continue
+		_color_wheel_visible_colors.append(color_name)
+
+	for ring_index in range(_color_wheel_visible_colors.size()):
+		var color_name := _color_wheel_visible_colors[ring_index]
+		var color_index := COLOR_NAMES.find(color_name)
+		var angle := -PI * 0.5 + TAU * float(ring_index) / float(_color_wheel_visible_colors.size())
+		var icon_position := _color_wheel_center + Vector2(cos(angle), sin(angle)) * ring_radius
+
+		_color_wheel_icons[color_index].position = icon_position
+		_color_wheel_icons[color_index].visible = true
+		_color_wheel_glows[color_index].position = icon_position
+
+	_color_wheel_center_icon.texture = _textures[_display_color()]["head"] as Texture2D
+	_color_wheel_center_icon.position = _color_wheel_center
+
+	if _color_wheel_open:
+		_update_color_wheel_selection()
+
+
+func _update_color_wheel_selection() -> void:
+	var pointer_offset := get_viewport().get_mouse_position() - _color_wheel_center
+	var selected_color := current_color
+
+	if (
+		pointer_offset.length() > COLOR_WHEEL_CENTER_DEAD_ZONE
+		and not _color_wheel_visible_colors.is_empty()
+	):
+		var angle_from_top := fposmod(pointer_offset.angle() + PI * 0.5, TAU)
+		var sector_angle := TAU / float(_color_wheel_visible_colors.size())
+		var selected_index := floori(angle_from_top / sector_angle + 0.5)
+		selected_index %= _color_wheel_visible_colors.size()
+		selected_color = _color_wheel_visible_colors[selected_index]
+
+	_color_wheel_selected_color = selected_color
+
+	for color_index in range(COLOR_NAMES.size()):
+		var is_selected := (
+			COLOR_NAMES[color_index] == selected_color
+			and selected_color != current_color
+		)
+		_color_wheel_glows[color_index].visible = is_selected
+		var icon_scale := COLOR_WHEEL_ICON_SCALE * (1.25 if is_selected else 1.0)
+		_color_wheel_icons[color_index].scale = Vector2.ONE * icon_scale
+		_color_wheel_icons[color_index].modulate = (
+			Color(1.35, 1.35, 1.35, 1.0) if is_selected else Color.WHITE
+		)
+
+	_color_wheel_center_icon.scale = Vector2.ONE * (
+		COLOR_WHEEL_ICON_SCALE * (1.1 if selected_color == current_color else 1.0)
+	)
+
+
+func _open_color_wheel() -> void:
+	if _color_wheel_open:
+		return
+
+	_color_wheel_open = true
+	_color_wheel_previous_time_scale = Engine.time_scale
+	Engine.time_scale = _color_wheel_previous_time_scale * COLOR_WHEEL_SLOW_MOTION
+	_color_wheel_selected_color = current_color
+	_color_wheel_layer.visible = true
+	_layout_color_wheel()
+
+
+func _close_color_wheel(apply_selection: bool) -> void:
+	if not _color_wheel_open:
+		return
+
+	_update_color_wheel_selection()
+	var selected_color := _color_wheel_selected_color
+	_color_wheel_open = false
+	_color_wheel_layer.visible = false
+	Engine.time_scale = _color_wheel_previous_time_scale
+
+	if apply_selection and not is_dead and selected_color != current_color:
+		set_color(selected_color)
 
 
 func _physics_process(delta: float) -> void:
@@ -97,19 +274,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_move_direction(delta: float) -> void:
-	var mouse_vector := get_global_mouse_position() - global_position
-	if mouse_vector.length_squared() <= mouse_dead_zone * mouse_dead_zone:
+	var turn_input := 0.0
+	if Input.is_physical_key_pressed(KEY_A):
+		turn_input -= 1.0
+	if Input.is_physical_key_pressed(KEY_D):
+		turn_input += 1.0
+	if is_zero_approx(turn_input):
 		return
-
-	var target_angle := mouse_vector.angle()
-	var current_angle := move_direction.angle()
-	var target_angle_delta := wrapf(target_angle - current_angle, -PI, PI)
 
 	var safe_radius := maxf(min_turn_radius, 1.0)
 	var max_angle_change := (move_speed / safe_radius) * delta
-	var angle_change := clampf(target_angle_delta, -max_angle_change, max_angle_change)
-
-	move_direction = move_direction.rotated(angle_change).normalized()
+	move_direction = move_direction.rotated(turn_input * max_angle_change).normalized()
 
 
 func _record_path() -> void:
@@ -326,6 +501,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_dead:
 		return
 
+	if event is InputEventMouseMotion:
+		if _color_wheel_open:
+			_update_color_wheel_selection()
+		return
+
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			_open_color_wheel()
+		else:
+			_close_color_wheel(true)
+		return
+
+	if _color_wheel_open:
+		return
+
 	# Mouse inputs
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -336,9 +526,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			if cooldown_ui:
 				cooldown_ui.start_cooldown(shoot_cooldown)
-
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			cycle_next_color()
 
 	# Phím 1 đến 7 để chọn trực tiếp màu
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -392,6 +579,7 @@ func _die(reason: String) -> void:
 	if is_dead:
 		return
 
+	_close_color_wheel(false)
 	is_dead = true
 	velocity = Vector2.ZERO
 	print("WORM DIED: ", reason)
