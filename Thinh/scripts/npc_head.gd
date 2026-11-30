@@ -180,10 +180,15 @@ func _check_all_collisions():
 		return
 
 	var dist_to_player_head = global_position.distance_to(player_head.global_position)
+	var player_is_immortal: bool = (
+		"immortal_visual_active" in player_head
+		and player_head.immortal_visual_active
+	)
 
-	# Head-to-Head: Both die
+	# Head-to-Head: immortality lets the player survive and kill the NPC.
 	if dist_to_player_head <= HEAD_COLLISION_RADIUS:
-		_kill_player()
+		if not player_is_immortal:
+			_kill_player()
 		die()
 		return
 
@@ -203,7 +208,10 @@ func _check_all_collisions():
 	# Player Head hits NPC Body/Tail: Player dies
 	for part in _bodyParts:
 		if is_instance_valid(part) and player_head.global_position.distance_to(part.global_position) <= BODY_COLLISION_RADIUS:
-			_kill_player()
+			if player_is_immortal:
+				die()
+			else:
+				_kill_player()
 			return
 
 func set_ai_tier(tier: int) -> void:

@@ -16,6 +16,11 @@ impl IArea2D for Shield {
     fn process(&mut self, delta: f64) {
         self.timer -= delta;
         if self.timer <= 0.0 {
+            if let Some(mut player) = self.base().get_parent() {
+                if player.has_method("set_immortal_visual") {
+                    player.call("set_immortal_visual", &[false.to_variant()]);
+                }
+            }
             self.base_mut().queue_free();
             return;
         }

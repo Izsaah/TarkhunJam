@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://fvyxqwtvfjl3" path="res://Long/scenes/booster.tscn" id="4_4e7ws"]
 [ext_resource type="Script" uid="uid://cw078tlxxllm3" path="res://Thinh/scripts/npc_spawner.gd" id="5_gu3q7"]
 [ext_resource type="PackedScene" uid="uid://hnbcn7wv62bl" path="res://Thinh/scenes/npc_head.tscn" id="6_b5hyl"]
+[ext_resource type="PackedScene" path="res://Long/scenes/permanent_booster.tscn" id="7_permanent"]
 
 [node name="WormTest" type="Node2D" unique_id=575522933]
 
@@ -20,6 +21,7 @@ worm = NodePath("../WormPlayer")
 
 [node name="BoosterSpawner" type="BoosterSpawner" parent="." unique_id=1471774190 node_paths=PackedStringArray("player")]
 booster_scene = ExtResource("4_4e7ws")
+permanent_booster_scene = ExtResource("7_permanent")
 player = NodePath("../WormPlayer")
 
 [node name="NpcSpawner" type="Node2D" parent="." unique_id=1003284428 node_paths=PackedStringArray("player_head", "player") groups=["Body", "Head", "Tail"]]
@@ -27,5 +29,5 @@ script = ExtResource("5_gu3q7")
 npc_head_scene = ExtResource("6_b5hyl")
 player_head = NodePath("../WormPlayer")
 player = NodePath("../WormPlayer")
-total_npcs = 20
+total_npcs = 15
 spawn_area_size = Vector2(1152, 648)
