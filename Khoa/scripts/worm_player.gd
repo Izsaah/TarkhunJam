@@ -31,8 +31,18 @@ const BODY_SEGMENT_SCENE: PackedScene = preload("res://Khoa/scenes/worm_segment.
 const COLOR_NAMES: Array[String] = [
 	"red", "blue", "green", "yellow", "orange", "white", "black"
 ]
+const TEXTURE_COLORS: Array[String] = [
+	"red", "blue", "green", "yellow", "orange", "white", "black", "rainbow"
+]
 
 @export var current_color: String = "red"
+var immortal_visual_active: bool = false
+var _collision_mask_before_immortality: int = 0
+var _speed_boost_remaining: float = 0.0
+var _speed_before_boost: float = 0.0
+var dash_unlocked: bool = false
+var _dash_remaining: float = 0.0
+var _dash_cooldown_remaining: float = 0.0
 
 @onready var head_pivot: Node2D = $HeadPivot
 @onready var head_sprite: Sprite2D = $HeadPivot/HeadSprite
@@ -64,12 +74,20 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _speed_boost_remaining > 0.0:
+		_speed_boost_remaining = maxf(0.0, _speed_boost_remaining - delta)
+		if _speed_boost_remaining == 0.0:
+			move_speed = _speed_before_boost
+	_dash_remaining = maxf(0.0, _dash_remaining - delta)
+	_dash_cooldown_remaining = maxf(0.0, _dash_cooldown_remaining - delta)
+
 	if is_dead:
 		velocity = Vector2.ZERO
 		return
 
 	_update_move_direction(delta)
-	velocity = move_direction * move_speed
+	var speed_multiplier := 3.0 if _dash_remaining > 0.0 else 1.0
+	velocity = move_direction * move_speed * speed_multiplier
 	head_pivot.global_rotation = move_direction.angle()
 
 	move_and_slide()
@@ -156,7 +174,7 @@ func _update_body_positions() -> void:
 
 
 func _preload_all_textures() -> void:
-	for c in COLOR_NAMES:
+	for c in TEXTURE_COLORS:
 		var base := "res://Khoa/assets/worms/%s/%s_worm_" % [c, c]
 		_textures[c] = {
 			"head": load(base + "head.png") as Texture2D,
@@ -167,12 +185,56 @@ func _preload_all_textures() -> void:
 
 func set_color(color_name: String) -> void:
 	var key := color_name.to_lower()
-	if not _textures.has(key):
+	if not COLOR_NAMES.has(key):
 		push_warning("WormPlayer: Unknown color '%s'" % color_name)
 		return
 
 	current_color = key
-	var tex_set: Dictionary = _textures[key]
+	_update_appearance()
+	color_changed.emit(current_color)
+
+
+func set_immortal_visual(active: bool) -> void:
+	if active and not immortal_visual_active:
+		_collision_mask_before_immortality = collision_mask
+		collision_mask = 0
+	elif not active and immortal_visual_active:
+		collision_mask = _collision_mask_before_immortality
+
+	immortal_visual_active = active
+	_update_appearance()
+
+
+func apply_timed_speed_boost(duration: float, multiplier: float) -> void:
+	if duration <= 0.0 or multiplier <= 0.0:
+		return
+
+	if _speed_boost_remaining <= 0.0:
+		_speed_before_boost = move_speed
+
+	_speed_boost_remaining = duration
+	move_speed = _speed_before_boost * multiplier
+
+
+func apply_permanent_speed_upgrade(multiplier: float) -> void:
+	if multiplier > 1.0:
+		move_speed *= multiplier
+		if _speed_boost_remaining > 0.0:
+			_speed_before_boost *= multiplier
+
+
+func unlock_dash() -> void:
+	dash_unlocked = true
+
+
+func _try_dash() -> void:
+	if dash_unlocked and _dash_cooldown_remaining <= 0.0:
+		_dash_remaining = 0.2
+		_dash_cooldown_remaining = 2.0
+
+
+func _update_appearance() -> void:
+	var tex_set: Dictionary = _textures[_display_color()]
 
 	if head_sprite:
 		head_sprite.texture = tex_set["head"]
@@ -182,7 +244,9 @@ func set_color(color_name: String) -> void:
 	for segment in body_parts:
 		_apply_body_texture(segment)
 
-	color_changed.emit(current_color)
+
+func _display_color() -> String:
+	return "rainbow" if immortal_visual_active else current_color
 
 
 func cycle_next_color() -> void:
@@ -192,10 +256,11 @@ func cycle_next_color() -> void:
 
 
 func _apply_body_texture(segment: Node2D) -> void:
-	if not _textures.has(current_color) or not is_instance_valid(segment):
+	var display_color := _display_color()
+	if not _textures.has(display_color) or not is_instance_valid(segment):
 		return
 
-	var body_tex: Texture2D = _textures[current_color]["body"]
+	var body_tex: Texture2D = _textures[display_color]["body"]
 	if segment is Sprite2D:
 		segment.texture = body_tex
 	else:
@@ -278,6 +343,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Phím 1 đến 7 để chọn trực tiếp màu
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_SPACE: _try_dash()
 			KEY_1: set_color("red")
 			KEY_2: set_color("blue")
 			KEY_3: set_color("green")

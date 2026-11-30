@@ -9,7 +9,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_vksrd"]
 radius = 11.0
 
-[node name="WormPlayer" type="CharacterBody2D" unique_id=1987967634]
+[node name="WormPlayer" type="CharacterBody2D" unique_id=1987967634 groups=["Player"]]
 script = ExtResource("1_rpjye")
 
 [node name="HeadPivot" type="Node2D" parent="." unique_id=883221530]
