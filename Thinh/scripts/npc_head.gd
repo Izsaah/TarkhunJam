@@ -247,15 +247,15 @@ func set_ai_tier(tier: int) -> void:
 			_body_avoid_weight = 1.5
 
 		AITier.SMART:
-			base_speed = 215.0
-			boost_speed = 310.0
+			base_speed = 600.0
+			boost_speed = 800.0
 			turn_speed = 8.5
 			lead_distance = 185.0
 			attack_range = 420.0
 			avoid_distance = 140.0
 			shoot_interval_min = 0.9
 			shoot_interval_max = 1.8
-			shoot_range = 750.0
+			shoot_range = 1000.0
 			_aim_lead_factor = 1.0      # Full predictive aim
 			_body_avoid_radius = 140.0  # Strong dodge around player body
 			_body_avoid_weight = 2.8
