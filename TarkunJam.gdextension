@@ -5,7 +5,7 @@ reloadable = true
 [libraries]
 linux.debug.x86_64   = "res://rust/target/debug/libTarkunJam.so"
 linux.release.x86_64 = "res://rust/target/release/libTarkunJam.so"
-windows.debug.x86_64 = "res://rust/target/debug/TarkunJam.dll"
-windows.release.x86_64 = "res://rust/target/release/TarkunJam.dll"
+windows.debug.x86_64   = "res://rust/target/x86_64-pc-windows-gnullvm/debug/TarkunJam.dll"
+windows.release.x86_64 = "res://rust/target/x86_64-pc-windows-gnullvm/release/TarkunJam.dll"
 macos.debug.x86_64   = "res://rust/target/debug/libTarkunJam.dylib"
 macos.release.x86_64 = "res://rust/target/release/libTarkunJam.dylib"

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c2pkboewwkwu7" path="res://Khoa/assets/background/thumbnail.jpg" id="2_cgf52"]
 [ext_resource type="FontFile" uid="uid://de73c1jtqemla" path="res://Khoa/assets/background/04B_30__.TTF" id="3_bh14c"]
 [ext_resource type="FontFile" uid="uid://cxtubqw86mte" path="res://Khoa/assets/background/PrStart.ttf" id="4_cnskf"]
+[ext_resource type="PackedScene" uid="uid://e6al0o41akf6" path="res://Long/scenes/BackgroundMusics.tscn" id="5_music"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oap6a"]
 texture = ExtResource("2_cgf52")
@@ -23,6 +24,8 @@ game_scene_path = "uid://bqkiwagb1cmh7"
 start_button = NodePath("VBoxContainer/Start")
 options_button = NodePath("VBoxContainer/Option")
 exit_button = NodePath("VBoxContainer/Exit")
+
+[node name="BackgroundMusics" parent="." instance=ExtResource("5_music")]
 
 [node name="Panel" type="Panel" parent="." unique_id=613682471]
 layout_mode = 1

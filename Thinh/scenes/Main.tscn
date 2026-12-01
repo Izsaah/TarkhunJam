@@ -8,8 +8,13 @@
 [ext_resource type="Script" uid="uid://dly07iqrtpx8r" path="res://Thinh/scripts/time/cooldown_ui.gd" id="6_nmggo"]
 [ext_resource type="Script" uid="uid://yk2hu5cexr7" path="res://Thinh/scripts/time/match_timer_ui.gd" id="7_arp6w"]
 [ext_resource type="FontFile" uid="uid://cxtubqw86mte" path="res://Khoa/assets/background/PrStart.ttf" id="7_c8re8"]
+[ext_resource type="PackedScene" uid="uid://e6al0o41akf6" path="res://Long/scenes/BackgroundMusics.tscn" id="8_music"]
+[ext_resource type="PackedScene" uid="uid://fvyxqwtvfjl3" path="res://Long/scenes/booster.tscn" id="10_u2rho"]
+[ext_resource type="PackedScene" path="res://Long/scenes/permanent_booster.tscn" id="11_lych2"]
 
 [node name="Main" type="Node2D" unique_id=765349513]
+
+[node name="BackgroundMusics" parent="." unique_id=781801494 instance=ExtResource("8_music")]
 
 [node name="NpcSpawner" type="Node2D" parent="." unique_id=1772633165 node_paths=PackedStringArray("player_head", "player") groups=["Body", "Head", "Tail"]]
 script = ExtResource("2_33jkv")
@@ -141,3 +146,8 @@ text = "Main Menu"
 [node name="WormPlayer" parent="." unique_id=1987967634 instance=ExtResource("3_33jkv")]
 position = Vector2(250, 250)
 min_turn_radius = 20.0
+
+[node name="BoosterSpawner" type="BoosterSpawner" parent="." unique_id=1938367227 node_paths=PackedStringArray("player")]
+booster_scene = ExtResource("10_u2rho")
+permanent_booster_scene = ExtResource("11_lych2")
+player = NodePath("../WormPlayer")
