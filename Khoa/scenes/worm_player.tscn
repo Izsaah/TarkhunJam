@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bmpy636a0anas" path="res://Khoa/scripts/worm_weapon.gd" id="3_loawe"]
 [ext_resource type="PackedScene" uid="uid://ou82yqbqjogu" path="res://Khoa/scenes/bullet.tscn" id="4_sb657"]
 [ext_resource type="AudioStream" uid="uid://cecbd28r5cqs" path="res://Long/assests/Sounds/Duck Quack - Sound Effect HD.wav" id="6_2sp66"]
+[ext_resource type="PackedScene" path="res://Khoa/scenes/kill_counter.tscn" id="7_kill_counter"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vksrd"]
 radius = 11.0
@@ -47,3 +48,8 @@ texture = ExtResource("2_rpjye")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254763303]
 shape = SubResource("CircleShape2D_vksrd")
+
+[node name="KillCounterLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="KillCounter" parent="KillCounterLayer" instance=ExtResource("7_kill_counter")]
