@@ -19,6 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cgf52")
+game_scene_path = "uid://bqkiwagb1cmh7"
 start_button = NodePath("VBoxContainer/Start")
 options_button = NodePath("VBoxContainer/Option")
 exit_button = NodePath("VBoxContainer/Exit")
@@ -73,6 +74,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_cnskf")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 16
@@ -97,6 +99,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_cnskf")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 16
@@ -121,6 +124,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_cnskf")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
@@ -129,19 +133,30 @@ vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1529953552]
 visible = false
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = -56.5
+offset_right = 82.5
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1224247612]
 layout_mode = 2
 
 [node name="Audio Settings" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1672644294]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cnskf")
 text = "Audio Settings"
 
 [node name="MuteToggle" type="CheckButton" parent="PanelContainer/VBoxContainer" unique_id=742378236]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cnskf")
 text = "Volume On/Off"
 
 [node name="VolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=1155943332]
@@ -152,4 +167,5 @@ value = 1.0
 
 [node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1890002383]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cnskf")
 text = "Close"
