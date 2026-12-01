@@ -20,6 +20,7 @@ show_behind_parent = true
 z_index = -100
 z_as_relative = false
 texture_filter = 1
+scale = Vector2(2, 2)
 texture = ExtResource("2_sb657")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1814146596]
@@ -49,7 +50,7 @@ texture = ExtResource("2_rpjye")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1254763303]
 shape = SubResource("CircleShape2D_vksrd")
 
-[node name="KillCounterLayer" type="CanvasLayer" parent="."]
+[node name="KillCounterLayer" type="CanvasLayer" parent="." unique_id=715321228]
 layer = 10
 
-[node name="KillCounter" parent="KillCounterLayer" instance=ExtResource("7_kill_counter")]
+[node name="KillCounter" parent="KillCounterLayer" unique_id=3940189 instance=ExtResource("7_kill_counter")]
