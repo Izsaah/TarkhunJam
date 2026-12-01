@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://252mkgcd6et3" path="res://Thinh/scripts/npc_head.gd" id="1_6vqdu"]
 [ext_resource type="Texture2D" uid="uid://dkpopde4ix2ee" path="res://Thinh/assets/black_worm_head.png" id="1_vvpb4"]
+[ext_resource type="AudioStream" uid="uid://dqgnxcb4wh7k1" path="res://Long/assests/Sounds/lumora_studios-pixel-explosion-319166.mp3" id="3_0c0yb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6vqdu"]
 radius = 12.0
@@ -18,3 +19,6 @@ texture = ExtResource("1_vvpb4")
 visible = false
 position = Vector2(-2, 1)
 shape = SubResource("CircleShape2D_6vqdu")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1180431679]
+stream = ExtResource("3_0c0yb")

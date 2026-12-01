@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cecbd28r5cqs"
+path="res://.godot/imported/Duck Quack - Sound Effect HD.wav-db2e14113ea299d88d8622002e1b0cdc.sample"
+
+[deps]
+
+source_file="res://Long/assests/Sounds/Duck Quack - Sound Effect HD.wav"
+dest_files=["res://.godot/imported/Duck Quack - Sound Effect HD.wav-db2e14113ea299d88d8622002e1b0cdc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
