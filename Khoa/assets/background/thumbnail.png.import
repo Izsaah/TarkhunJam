@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2pkboewwkwu7"
-path="res://.godot/imported/thumbnail.jpg-d84cb7fa63440b5dc32d60a445b85917.ctex"
+uid="uid://b0abflg2cdces"
+path="res://.godot/imported/thumbnail.png-1d726b101a365fe51590967aeeddadb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Khoa/assets/background/thumbnail.jpg"
-dest_files=["res://.godot/imported/thumbnail.jpg-d84cb7fa63440b5dc32d60a445b85917.ctex"]
+source_file="res://Khoa/assets/background/thumbnail.png"
+dest_files=["res://.godot/imported/thumbnail.png-1d726b101a365fe51590967aeeddadb0.ctex"]
 
 [params]
 
