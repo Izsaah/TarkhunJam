@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4udvjbq5q7r6"]
 
 [ext_resource type="Script" uid="uid://s567jm673xoc" path="res://Thinh/scripts/main_menu.gd" id="1_cgf52"]
-[ext_resource type="Texture2D" uid="uid://c2pkboewwkwu7" path="res://Khoa/assets/background/thumbnail.jpg" id="2_cgf52"]
+[ext_resource type="Texture2D" uid="uid://b0abflg2cdces" path="res://Khoa/assets/background/thumbnail.png" id="2_cgf52"]
 [ext_resource type="FontFile" uid="uid://de73c1jtqemla" path="res://Khoa/assets/background/04B_30__.TTF" id="3_bh14c"]
 [ext_resource type="FontFile" uid="uid://cxtubqw86mte" path="res://Khoa/assets/background/PrStart.ttf" id="4_cnskf"]
 
