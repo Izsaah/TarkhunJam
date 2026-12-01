@@ -274,17 +274,22 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_move_direction(delta: float) -> void:
-	var turn_input := 0.0
-	if Input.is_physical_key_pressed(KEY_A):
-		turn_input -= 1.0
-	if Input.is_physical_key_pressed(KEY_D):
-		turn_input += 1.0
-	if is_zero_approx(turn_input):
+	if _color_wheel_open:
+		return
+
+	var cursor_direction := get_global_mouse_position() - head_pivot.global_position
+	if cursor_direction.is_zero_approx():
+		return
+
+	var turn_angle := move_direction.angle_to(cursor_direction.normalized())
+	if is_zero_approx(turn_angle):
 		return
 
 	var safe_radius := maxf(min_turn_radius, 1.0)
 	var max_angle_change := (move_speed / safe_radius) * delta
-	move_direction = move_direction.rotated(turn_input * max_angle_change).normalized()
+	move_direction = move_direction.rotated(
+		clampf(turn_angle, -max_angle_change, max_angle_change)
+	).normalized()
 
 
 func _record_path() -> void:
@@ -522,7 +527,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if cooldown_ui and not cooldown_ui.is_ready():
 				return
 
-			weapon_muzzle.call("shoot_towards", get_global_mouse_position())
+			weapon_muzzle.call("shoot_forward")
 
 			if cooldown_ui:
 				cooldown_ui.start_cooldown(shoot_cooldown)

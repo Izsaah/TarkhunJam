@@ -84,6 +84,9 @@ func _apply_damage(hit_object: Node) -> void:
 	if target == null:
 		return
 
+	if target == shooter and target.is_in_group("Player"):
+		return
+
 	has_hit = true
 
 	target.call(
