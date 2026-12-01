@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 	)
 
 
-func shoot_towards(target_position: Vector2) -> bool:
+func shoot_forward() -> bool:
 
 	if bullet_scene == null:
 		return false
@@ -55,12 +55,7 @@ func shoot_towards(target_position: Vector2) -> bool:
 	if cooldown_remaining > 0.0:
 		return false
 
-	var direction := global_position.direction_to(
-		target_position
-	)
-
-	if direction.is_zero_approx():
-		return false
+	var direction := Vector2.RIGHT.rotated(global_rotation)
 
 	var scene_root := get_tree().current_scene
 
