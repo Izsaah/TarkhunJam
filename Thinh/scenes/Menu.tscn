@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://b4udvjbq5q7r6"]
+
+[ext_resource type="Script" uid="uid://s567jm673xoc" path="res://Thinh/scripts/main_menu.gd" id="1_cgf52"]
+[ext_resource type="Texture2D" uid="uid://c2pkboewwkwu7" path="res://Khoa/assets/background/thumbnail.jpg" id="2_cgf52"]
+[ext_resource type="FontFile" uid="uid://de73c1jtqemla" path="res://Khoa/assets/background/04B_30__.TTF" id="3_bh14c"]
+[ext_resource type="FontFile" uid="uid://cxtubqw86mte" path="res://Khoa/assets/background/PrStart.ttf" id="4_cnskf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oap6a"]
+texture = ExtResource("2_cgf52")
+modulate_color = Color(0.646029, 0.646029, 0.646029, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bh14c"]
+
+[node name="Menu" type="Control" unique_id=1902012794 node_paths=PackedStringArray("start_button", "options_button", "exit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cgf52")
+start_button = NodePath("VBoxContainer/Start")
+options_button = NodePath("VBoxContainer/Option")
+exit_button = NodePath("VBoxContainer/Exit")
+
+[node name="Panel" type="Panel" parent="." unique_id=613682471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_oap6a")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=528165280]
+layout_mode = 1
+offset_left = 35.0
+offset_top = 84.0
+offset_right = 825.5
+offset_bottom = 252.0
+theme_override_fonts/normal_font = ExtResource("3_bh14c")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 40
+theme_override_font_sizes/bold_italics_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_font_sizes/mono_font_size = 40
+bbcode_enabled = true
+text = "[left][rainbow freq=0.2 sat=0.8 val=1.0 speed=1.0]TARKHUN-O-JAM, THE COLOUR WORM[/rainbow][/left]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2144905439]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -244.0
+offset_right = 331.0
+offset_bottom = -13.0
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1265620522]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_cnskf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bh14c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Start" unique_id=250692789]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_cnskf")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 16
+theme_override_font_sizes/bold_italics_font_size = 16
+theme_override_font_sizes/italics_font_size = 16
+theme_override_font_sizes/mono_font_size = 16
+bbcode_enabled = true
+text = "[center][rainbow freq=0.2 sat=0.8 val=1.0 speed=1.0]Start Game[/rainbow][/center]"
+vertical_alignment = 1
+
+[node name="Option" type="Button" parent="VBoxContainer" unique_id=472222738]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_cnskf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bh14c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Option" unique_id=50107159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_cnskf")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 16
+theme_override_font_sizes/bold_italics_font_size = 16
+theme_override_font_sizes/italics_font_size = 16
+theme_override_font_sizes/mono_font_size = 16
+bbcode_enabled = true
+text = "[center][rainbow freq=0.2 sat=0.8 val=1.0 speed=1.0]Options[/rainbow][/center]"
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1598904416]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_cnskf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bh14c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Exit" unique_id=1062635619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_cnskf")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[center][rainbow freq=0.2 sat=0.8 val=1.0 speed=1.0]Exit[/rainbow][/center]"
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1529953552]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1224247612]
+layout_mode = 2
+
+[node name="Audio Settings" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1672644294]
+layout_mode = 2
+text = "Audio Settings"
+
+[node name="MuteToggle" type="CheckButton" parent="PanelContainer/VBoxContainer" unique_id=742378236]
+layout_mode = 2
+text = "Volume On/Off"
+
+[node name="VolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=1155943332]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1890002383]
+layout_mode = 2
+text = "Close"
