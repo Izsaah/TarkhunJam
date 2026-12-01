@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://e6al0o41akf6"]
+
+[ext_resource type="AudioStream" uid="uid://salynw0hhi1a" path="res://Long/assests/Sounds/Hi-Score Hustle.wav" id="1_0phnh"]
+[ext_resource type="Script" uid="uid://bnuhpcb8ks80y" path="res://Long/scripts/background_musics.gd" id="1_0ubex"]
+
+[node name="BackgroundMusics" type="Node" unique_id=361351579]
+script = ExtResource("1_0ubex")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1340152686]
+stream = ExtResource("1_0phnh")

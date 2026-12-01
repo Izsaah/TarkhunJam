@@ -35,7 +35,7 @@ impl IArea2D for Shield {
 
 #[godot_api]
 impl Shield {
-    // will considered implemented in the future, but for now, we just ignore it
+    // will considered implemented this if i know how to implement it in rust lol
     #[func]
     fn take_damage(&mut self, _damage: i64, _instant_kill: bool, _source: Option<Gd<Node>>) {}
 

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://blpt7rg4ck6w1" path="res://Khoa/assets/background/background.png" id="2_sb657"]
 [ext_resource type="Script" uid="uid://bmpy636a0anas" path="res://Khoa/scripts/worm_weapon.gd" id="3_loawe"]
 [ext_resource type="PackedScene" uid="uid://ou82yqbqjogu" path="res://Khoa/scenes/bullet.tscn" id="4_sb657"]
+[ext_resource type="AudioStream" uid="uid://cecbd28r5cqs" path="res://Long/assests/Sounds/Duck Quack - Sound Effect HD.wav" id="6_2sp66"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vksrd"]
 radius = 11.0
@@ -32,6 +33,9 @@ texture = ExtResource("1_j7d7w")
 position = Vector2(18, 0)
 script = ExtResource("3_loawe")
 bullet_scene = ExtResource("4_sb657")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="HeadPivot/WeaponMuzzle" unique_id=1950555996]
+stream = ExtResource("6_2sp66")
 
 [node name="BodySegments" type="Node2D" parent="." unique_id=1141563593]
 

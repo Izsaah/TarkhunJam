@@ -15,7 +15,7 @@ const BULLET_SCENES = [
 	preload("res://Thinh/scenes/bullet/orange.tscn")
 ]
 
-
+@onready var sound=$AudioStreamPlayer2D
 # Shooting Settings
 @export var shoot_interval_min: float = 1.8
 @export var shoot_interval_max: float = 3.5
@@ -376,7 +376,7 @@ func take_damage(_amount: int, instant_kill: bool = false, source: Node = null) 
 	if instant_kill:
 		die()
 		return
-
+	sound.play()
 	_remove_body_part()
 
 func _remove_body_part() -> void:

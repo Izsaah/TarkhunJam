@@ -22,7 +22,7 @@ var instant_kill_chance: float = 0.0
 var actor: Node = null
 var cooldown_remaining: float = 0.0
 
-
+@onready var shoot_sound=$AudioStreamPlayer2D
 func _ready() -> void:
 	actor = get_node_or_null(actor_path)
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 	if actor == null:
 		push_error("WormWeapon: Actor reference is missing!")
-
+	
 
 func _process(delta: float) -> void:
 	cooldown_remaining = maxf(
@@ -103,7 +103,7 @@ func shoot_towards(target_position: Vector2) -> bool:
 	cooldown_remaining = fire_interval
 
 	print("Ammo remaining: ", bullet_count)
-
+	shoot_sound.play()
 	return true
 
 
