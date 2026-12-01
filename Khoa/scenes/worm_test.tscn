@@ -24,4 +24,4 @@ npc_head_scene = ExtResource("5_ag74p")
 player_head = NodePath("../WormPlayer")
 player = NodePath("../WormPlayer")
 spawn_area_size = Vector2(2000, 648)
-min_dist_from_player = 300.0
+min_dist_from_player = 1000.0
