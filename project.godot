@@ -14,6 +14,10 @@ config/name="TarkunJam"
 run/main_scene="res://Thinh/scenes/Menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://duy7lombctbk"
+
 [autoload]
 
 BackgroundMusics="*res://Long/scenes/BackgroundMusics.tscn"

@@ -141,4 +141,5 @@ text = "Main Menu"
 
 [node name="WormPlayer" parent="." unique_id=1987967634 instance=ExtResource("3_33jkv")]
 position = Vector2(250, 250)
+move_speed = 200.0
 min_turn_radius = 20.0
